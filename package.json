@@ -1,0 +1,16 @@
+{
+  "name": "video-hosting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Веб-сервис для загрузки, просмотра и модерации видеороликов",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.bundled.js",
+    "dev": "node --watch server.bundled.js",
+    "build": "npx esbuild server.js --bundle --platform=node --target=node18 --format=cjs --outfile=server.bundled.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "_note": "Dependencies bundled into server.bundled.js; node_modules not required for runtime."
+}

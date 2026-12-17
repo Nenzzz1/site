@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Просмотр видео — ВидеоХаб</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <div id="videoState" class="notice hidden" role="status"></div>
+
+    <div class="watch-layout" id="watchLayout">
+      <div class="watch-main">
+        <div id="playerHost" class="player-host">
+          <video id="player" class="player" controls playsinline preload="metadata"
+                 aria-label="Видеоплеер"></video>
+        </div>
+      </div>
+
+      <aside class="watch-info">
+        <h1 id="videoTitle">Загрузка...</h1>
+        <div class="watch-info__meta">
+          <span id="videoAuthor" class="muted"></span>
+          <span id="videoDate" class="muted"></span>
+          <span id="videoViews" class="muted"></span>
+        </div>
+        <p id="videoDescription" class="watch-info__desc"></p>
+        <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          Открыть на сайте-источнике ↗
+        </a>
+        <div id="ratingBlock" class="rating" aria-label="Оценка видео"></div>
+      </aside>
+    </div>
+
+    <section class="comments" id="commentsSection" aria-labelledby="commentsTitle">
+      <div class="comments__head">
+        <h2 id="commentsTitle">Комментарии</h2>
+        <span id="commentsCount" class="muted"></span>
+      </div>
+      <div id="commentFormHost"></div>
+      <div id="commentList" class="comment-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/local-api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/pages/video.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель администратора — ВидеоХаб</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="page-head">
+      <span class="page-head__eyebrow">Модерация</span>
+      <h1>Панель администратора</h1>
+      <p class="muted">Полный реестр видеороликов и управление ограничениями доступа.</p>
+    </section>
+
+    <div id="adminState" class="notice hidden" role="status"></div>
+
+    <div class="admin-toolbar">
+      <h2>Все видеоролики <span id="adminCount" class="muted"></span></h2>
+      <label class="field" style="max-width:320px;width:100%">
+        <span>Фильтр по названию или автору</span>
+        <input class="input" id="adminFilter" type="search" placeholder="Например: Иван">
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th scope="col">Название</th>
+            <th scope="col">Автор</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Дата</th>
+            <th scope="col">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <section class="admin-card">
+    <div class="admin-card-header">
+      <h2>?? Пользователи <span id="usersCount" class="muted"></span></h2>
+    </div>
+    <div class="admin-card-body">
+      <div class="admin-toolbar" style="gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+        <label class="field" style="max-width:180px;">
+          <span>Фильтр по роли</span>
+          <select id="adminUserFilter" class="input" style="max-width:180px;">
+            <option value="">Все пользователи</option>
+            <option value="admin">Администратор</option>
+            <option value="user">Пользователь</option>
+          </select>
+        </label>
+      </div>
+      <div id="adminUsersRows" style="min-height: 100px;">
+        <!-- Данные подставляются JavaScript-ом -->
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <div class="admin-card-header">
+      <h2>?? Действия пользователей <span id="actionsCount" class="muted"></span></h2>
+    </div>
+    <div class="admin-card-body">
+      <div class="admin-toolbar" style="gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+        <label class="field" style="max-width:180px;">
+          <span>Пользователь</span>
+          <select id="adminActionsUserFilter" class="input" style="max-width:180px;">
+            <option value="">Все пользователи</option>
+          </select>
+        </label>
+        <label class="field" style="max-width:180px;">
+          <span>Тип действия</span>
+          <select id="adminActionsTypeFilter" class="input" style="max-width:180px;">
+            <option value="">Все типы</option>
+            <option value="login">?? Вход в систему</option>
+            <option value="logout">?? Выход из аккаунта</option>
+            <option value="video_upload">?? Загрузка видео</option>
+            <option value="like">?? Лайк/дизлайк</option>
+            <option value="comment">?? Комментарий</option>
+          </select>
+        </label>
+        <label class="field" style="max-width:130px;">
+          <span>С видео</span>
+          <select id="adminActionsWithVideoFilter" class="input" style="max-width:130px;">
+            <option value="">Показать все</option>
+            <option value="with" title="Есть зашифрованная видеоссылка">С видео</option>
+            <option value="without" title="Без видеоссылки">Без видео</option>
+          </select>
+        </label>
+      </div>
+      <div id="adminActionsRows">
+        <!-- Данные подставляются JavaScript-ом -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/local-api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/admin.js"></script>
+
+</body>
+</html>
+

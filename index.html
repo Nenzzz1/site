@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ВидеоХаб — каталог видеороликов: смотрите, оценивайте и обсуждайте видео.">
+  <title>ВидеоХаб — каталог видео</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__content">
+        <span class="page-head__eyebrow">Видеохостинг сообщества</span>
+        <h1>Смотрите. Оценивайте. Делитесь.</h1>
+        <p class="muted">Каталог роликов от авторов сообщества. Загружайте видео файлом или просто вставьте ссылку — и оно появится здесь.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="upload.html"><span aria-hidden="true">＋</span> Добавить видео</a>
+          <a class="btn btn--ghost" href="upload.html?mode=link"><span aria-hidden="true">🔗</span> Добавить по ссылке</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat"><strong id="heroVideos">—</strong><span>роликов в каталоге</span></div>
+          <div class="hero__stat"><strong id="heroViews">—</strong><span>просмотров</span></div>
+          <div class="hero__stat"><strong id="heroAuthors">—</strong><span>авторов</span></div>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <span class="hero__ring"></span>
+        <span class="hero__orb">▶</span>
+      </div>
+    </section>
+
+    <section class="page-head" id="catalog">
+      <span class="page-head__eyebrow">Видеохостинг</span>
+      <h1 id="pageTitle">Каталог видеороликов</h1>
+      <p class="muted" id="pageSubtitle">Смотрите, оценивайте и обсуждайте видео от авторов сообщества.</p>
+    </section>
+
+    <div id="catalogState" class="notice hidden" role="status"></div>
+
+    <section id="videoGrid" class="video-grid" aria-label="Список видеороликов"></section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/local-api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

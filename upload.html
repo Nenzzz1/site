@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Добавить видео — ВидеоХаб</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="page-head">
+      <span class="page-head__eyebrow">Публикация</span>
+      <h1>Добавить видеоролик</h1>
+      <p class="muted">Загрузите файл с устройства или просто вставьте ссылку на видео.</p>
+    </section>
+
+    <div id="uploadState" class="notice hidden" role="status"></div>
+
+    <form id="uploadForm" class="form form--wide" novalidate>
+      <div class="form-grid">
+        <label class="field">
+          <span>Название *</span>
+          <input class="input" type="text" name="title" maxlength="120" required
+                 placeholder="Например: Прогулка по городу">
+        </label>
+
+        <label class="field">
+          <span>Описание</span>
+          <textarea class="input" name="description" maxlength="2000" rows="3"
+                    placeholder="Коротко расскажите о содержании ролика"></textarea>
+        </label>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Способ добавления видео">
+        <button class="segment is-active" type="button" role="tab" aria-selected="true" data-mode="file">
+          <span aria-hidden="true">📁</span> Загрузить файл
+        </button>
+        <button class="segment" type="button" role="tab" aria-selected="false" data-mode="link">
+          <span aria-hidden="true">🔗</span> Добавить по ссылке
+        </button>
+      </div>
+
+      <section class="form-section" data-panel="file">
+        <div class="form-grid">
+          <label class="field">
+            <span>Видеофайл * (mp4, webm, mov, m4v)</span>
+            <span class="file-drop">
+              <strong>Нажмите или перетащите файл сюда</strong>
+              <span class="field__hint" id="videoFileName">Максимальный размер — 200 МБ</span>
+              <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime,.m4v">
+            </span>
+            <img id="fileFramePreview" class="file-frame-preview hidden" alt="Автоматический кадр из видео">
+            <span class="field__hint">Обложка создастся автоматически из кадра на 1-й секунде.</span>
+          </label>
+
+          <label class="field">
+            <span>Обложка (jpg, png, webp) — необязательно</span>
+            <span class="file-drop">
+              <strong>Выберите изображение для превью</strong>
+              <span class="field__hint" id="thumbFileName">Если не загрузить, возьмём кадр из видео</span>
+              <input type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+            </span>
+          </label>
+        </div>
+
+        <div class="progress hidden" id="uploadProgress" aria-label="Прогресс загрузки">
+          <div class="progress__bar" id="uploadProgressBar"></div>
+        </div>
+        <p class="field__hint" id="uploadPercent"></p>
+      </section>
+
+      <section class="form-section hidden" data-panel="link">
+        <label class="field">
+          <span>Ссылка на видео *</span>
+          <input class="input" type="url" name="videoUrl" placeholder="https://example.com/video.mp4"
+                 autocomplete="url" inputmode="url">
+          <span class="field__hint">Rutube, Одноклассники (ok.ru), VK Видео, YouTube, Vimeo или прямая ссылка на mp4/webm — всё работает в РФ.</span>
+        </label>
+
+        <label class="field">
+          <span>Ссылка на обложку — необязательно</span>
+          <input class="input" type="url" name="thumbnailUrl" placeholder="https://example.com/cover.jpg"
+                 autocomplete="url" inputmode="url">
+          <span class="field__hint">Для демо-ссылок Rutube/OK и для YouTube обложка подтянется сама; для остальных вставьте её самостоятельно.</span>
+        </label>
+
+        <div class="link-preview" id="linkPreview" aria-live="polite">
+          <div class="link-preview__empty">
+            <span aria-hidden="true">🔗</span>
+            <p>Введите ссылку — здесь появится предпросмотр.</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="error-text" id="uploadError" role="alert"></p>
+
+      <div class="row wrap">
+        <button class="btn btn--primary" type="submit">
+          <span aria-hidden="true">↥</span> Опубликовать
+        </button>
+        <a class="btn btn--ghost" href="cabinet.html">Отмена</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/local-api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/pages/upload.js"></script>
+</body>
+</html>

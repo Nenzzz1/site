@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход и регистрация — ВидеоХаб</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-card__intro">
+        <h1>Добро пожаловать</h1>
+        <p class="muted">Войдите, чтобы оценивать видео, писать комментарии и публиковать ролики.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Авторизация">
+        <button class="tab is-active" type="button" data-tab="login" role="tab" aria-selected="true">Вход</button>
+        <button class="tab" type="button" data-tab="register" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+
+      <form id="loginForm" class="form" novalidate>
+        <label class="field">
+          <span>Логин или email</span>
+          <input class="input" type="text" name="login" autocomplete="username" required
+                 placeholder="user@video.local">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required
+                 placeholder="••••••••">
+        </label>
+        <p class="error-text" id="loginError" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">Войти</button>
+      </form>
+
+      <form id="registerForm" class="form hidden" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input class="input" type="email" name="email" autocomplete="email" required
+                 placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>Имя пользователя</span>
+          <input class="input" type="text" name="username" autocomplete="nickname" required
+                 minlength="2" maxlength="40" placeholder="Как к вам обращаться">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input class="input" type="password" name="password" autocomplete="new-password" required
+                 minlength="6" placeholder="Не менее 6 символов">
+        </label>
+        <p class="error-text" id="registerError" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">Создать аккаунт</button>
+      </form>
+
+      <p class="field__hint center" style="margin-top:18px">
+        Демо: admin@video.local / admin123 · user@video.local / user123
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/local-api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

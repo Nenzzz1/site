@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — ВидеоХаб</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="page-head">
+      <span class="page-head__eyebrow">Личный кабинет</span>
+      <h1>Мои видео и профиль</h1>
+      <p class="muted">Управляйте собственными публикациями и переходите к загрузке новых роликов.</p>
+    </section>
+
+    <div id="cabinetState" class="notice hidden" role="status"></div>
+
+    <section class="profile-card">
+      <div class="profile-card__avatar" id="profileAvatar" aria-hidden="true">?</div>
+      <div>
+        <h2 class="profile-card__name" id="profileName">Загрузка...</h2>
+        <p class="muted" id="profileEmail"></p>
+        <p class="muted" id="profileRole"></p>
+      </div>
+    </section>
+
+    <div class="profile-stats">
+      <div class="stat-box"><div class="stat-box__value" id="statVideos">0</div><div class="stat-box__label">Видео</div></div>
+      <div class="stat-box"><div class="stat-box__value" id="statViews">0</div><div class="stat-box__label">Просмотров</div></div>
+      <div class="stat-box"><div class="stat-box__value" id="statLikes">0</div><div class="stat-box__label">Лайков</div></div>
+    </div>
+
+    <div class="spread wrap" style="margin-bottom:20px">
+      <h2>Опубликованные ролики</h2>
+      <div class="row wrap">
+        <a class="btn btn--primary" href="upload.html"><span aria-hidden="true">＋</span> Добавить видео</a>
+        <a class="btn btn--ghost" href="upload.html?mode=link"><span aria-hidden="true">🔗</span> По ссылке</a>
+      </div>
+    </div>
+
+    <section id="myVideos" class="video-grid" aria-label="Мои видеоролики"></section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/local-api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/pages/cabinet.js"></script>
+</body>
+</html>
